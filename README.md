@@ -109,7 +109,7 @@
 
 - 게임 플레이: (https://dh-2026-2.vercel.app/)
 - GitHub Repository: https://github.com/do0-dev/DH_2026-2
-
+- 팀 google drive: https://drive.google.com/drive/folders/1hiJ0bq3Ax_bnixqaYl9lfx6i9WO5-IlW?usp=sharing
 ---
 
 본 프로젝트는 2026학년도 2학기 고려대학교 디지털 인문학과 고전문학 수업의

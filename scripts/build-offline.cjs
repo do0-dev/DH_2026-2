@@ -1,12 +1,13 @@
 const fs=require('fs'),path=require('path'),ts=require('typescript');
 const root=path.resolve(__dirname,'..'),src=path.join(root,'src'),out=path.join(root,'PLAY.html');
 const walk=d=>fs.readdirSync(d,{withFileTypes:true}).flatMap(x=>x.isDirectory()?walk(path.join(d,x.name)):[path.join(d,x.name)]);
-const mime={'.jpg':'image/jpeg','.png':'image/png','.svg':'image/svg+xml','.webp':'image/webp','.wav':'audio/wav'};
+const mime={'.jpg':'image/jpeg','.png':'image/png','.svg':'image/svg+xml','.webp':'image/webp','.wav':'audio/wav','.mp3':'audio/mpeg'};
 const data=f=>'data:'+mime[path.extname(f)]+ ';base64,'+fs.readFileSync(f).toString('base64');
 let art={};for(const f of walk(root+'/public/assets'))if(mime[path.extname(f)])art[path.relative(root+'/public/assets',f)]=data(f);
 let modules={},css='';for(const f of walk(src)){
  if(f.endsWith('.css')){let c=fs.readFileSync(f,'utf8');c=c.replace(/url\((['"]?)(\.\/[^)'"\s]+)\1\)/g,(_,q,v)=>`url('${data(path.resolve(path.dirname(f),v))}')`);css+=c+'\n';continue;}
  if(mime[path.extname(f)]){modules[path.relative(src,f)]=`module.exports=${JSON.stringify(data(f))};`;continue;}
+ if(f.endsWith('.json')){modules[path.relative(src,f)]=`module.exports=${JSON.stringify(JSON.parse(fs.readFileSync(f,'utf8')))};`;continue;}
  if(!/\.tsx?$/.test(f)||f.endsWith('.d.ts'))continue;
  let input=fs.readFileSync(f,'utf8');if(input.includes('import.meta.glob')){const urls=Object.fromEntries(walk(path.dirname(f)+'/assets/sounds').filter(x=>x.endsWith('.wav')).map(x=>['./'+path.relative(path.dirname(f),x),data(x)]));input=input.replace(/import\.meta\.glob\([^\n]*?\) as Record<string, string>/,JSON.stringify(urls));}
  const res=ts.transpileModule(input,{fileName:f,reportDiagnostics:true,compilerOptions:{target:ts.ScriptTarget.ES2020,module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.React,esModuleInterop:true}});

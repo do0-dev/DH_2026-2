@@ -14,7 +14,8 @@ const thanks = [
 const wake = [
   { speaker: '나', text: '「어라… 도서관이잖아. 꿈이었나?」', portrait: 'student-portrait' },
   { speaker: '나', text: '「분명 읽다 말았는데… 왠지 끝까지 다 읽은 기분이야.」', portrait: 'student-portrait' },
-  { speaker: '나', text: '「오래전에 쓰인 이야기들인데, 이상하게 낯설지가 않네.」', portrait: 'student-portrait' },
+  { speaker: '나', text: '「오래전에 쓰인 이야기들인데, 이상하게 낯설지가 않네. 서로 다른 삶과 마음을 조금은 이해하게 된 것 같아.」', portrait: 'student-portrait' },
+  { speaker: '나', text: '「다른 고전 속에는 또 어떤 이야기가 기다리고 있을까?」', portrait: 'student-portrait' },
 ];
 
 type Phase = 'reunion' | 'eyes-closed' | 'eyes-open' | 'thanks' | 'library-sleep' | 'wake' | 'last';

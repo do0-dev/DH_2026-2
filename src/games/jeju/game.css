@@ -1,0 +1,119 @@
+/* 제주 · 떨어지는 낱말 받기 게임 — 모든 규칙은 .jeju-game 아래로 한정 */
+.jeju-game{position:relative;width:100%;height:100%;min-height:200px;overflow:hidden;container-type:size;isolation:isolate;outline:none;
+  color:#f5e8cf;background:#1b2937;font-family:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;
+  touch-action:none;user-select:none;-webkit-user-select:none;
+  --jj-gold:#d9b67e;--jj-cream:#f4e6c9;--jj-ink:#2b2622;--jj-navy:#10262e;--jj-serif:"Gowun Batang","Nanum Myeongjo","Noto Serif KR","Batang",serif}
+.jeju-game *{box-sizing:border-box}
+.jeju-game .jj-art{position:absolute;inset:0;background-size:cover;background-position:50% 62%;transform:scale(1.02);animation:jj-drift 40s ease-in-out infinite alternate}
+.jeju-game .jj-veil{position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(12,30,40,.55) 0%,rgba(12,30,40,.18) 26%,rgba(12,30,40,0) 45%,rgba(10,24,30,.06) 80%,rgba(10,24,30,.32) 100%),
+             radial-gradient(ellipse at 50% 60%,transparent 55%,rgba(8,20,28,.35) 100%)}
+.jeju-game.phase-ready .jj-veil,.jeju-game.phase-failed .jj-veil,.jeju-game.phase-paused .jj-veil{background-color:rgba(10,24,32,.32)}
+.jeju-game .jj-canvas{position:absolute;left:0;top:0;display:block;z-index:1}
+
+/* ---------- 상단: 진행 / 문장판 / 노랫가락 ---------- */
+.jeju-game .jj-top{position:absolute;z-index:2;left:0;right:0;top:0;display:grid;grid-template-columns:minmax(0,19%) minmax(0,1fr) minmax(0,19%);gap:1.2cqw;align-items:stretch;
+  padding:1.6cqh 1.6cqw 1.4cqh;pointer-events:none;transition:opacity .3s}
+.jeju-game .jj-top.dim{opacity:.55}
+.jeju-game .jj-verse,.jeju-game .jj-meter{display:flex;flex-direction:column;justify-content:center;gap:.6cqh;padding:0 .4cqw;text-shadow:0 1px 6px #06131bcc}
+.jeju-game .jj-verse-no{font-family:var(--jj-serif);font-weight:700;font-size:clamp(14px,min(4.4cqh,1.7cqw),28px);color:#f9e8c4;letter-spacing:.04em}
+.jeju-game .jj-verse-no small{font-size:.62em;color:#d9c49d;font-weight:400}
+.jeju-game .jj-verse-theme{font-size:clamp(10px,min(2.9cqh,1.05cqw),16px);color:#ead6b0;letter-spacing:.02em;word-break:keep-all;line-height:1.3}
+.jeju-game .jj-dots{display:flex;gap:.45cqw;margin-top:.2cqh}
+.jeju-game .jj-dots i{width:clamp(6px,.62cqw,10px);height:clamp(6px,.62cqw,10px);border-radius:50%;border:1px solid #d9b67eaa;background:#10262e80}
+.jeju-game .jj-dots i.done{background:#d9b67e;border-color:#d9b67e}
+.jeju-game .jj-dots i.now{background:#f6e2b4;border-color:#fff3d6;box-shadow:0 0 0 2px #d9b67e55}
+
+.jeju-game .jj-board{position:relative;display:flex;align-items:center;gap:1cqw;min-width:0;padding:0 1.4cqw;border-radius:6px;
+  background:linear-gradient(120deg,rgba(21,44,52,.93),rgba(32,58,61,.93));border:1px solid #d5b57c;
+  box-shadow:inset 0 0 0 3px #122a32,inset 0 0 0 4px #d0b17852,0 6px 22px #071721a0}
+.jeju-game .jj-speaker{flex:none;writing-mode:vertical-rl;text-orientation:upright;font-family:var(--jj-serif);font-weight:700;letter-spacing:.12em;
+  font-size:clamp(11px,min(3.1cqh,1.1cqw),17px);padding:.6em .35em;border-radius:3px;line-height:1}
+.jeju-game .jj-speaker.elder{background:#8a3f33;color:#fbe7d2;box-shadow:inset 0 0 0 2px #8a3f33,inset 0 0 0 3px #e7b9a0aa}
+.jeju-game .jj-speaker.young{background:#2f6a66;color:#e8f6ee;box-shadow:inset 0 0 0 2px #2f6a66,inset 0 0 0 3px #b8e1d4aa}
+.jeju-game .jj-lines{list-style:none;margin:0;padding:0;flex:1;min-width:0;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.5cqh .7cqw}
+.jeju-game .jj-lines li{position:relative;display:inline-flex;align-items:center;gap:.25em;font-family:var(--jj-serif);font-weight:700;white-space:nowrap;
+  font-size:clamp(13px,min(4.6cqh,1.85cqw),30px);line-height:1.2;padding:.22em .5em;border-radius:4px;transition:background .25s,color .25s,transform .25s}
+.jeju-game .jj-lines li + li::before{content:"";position:absolute;left:calc(-.35cqw - 1px);top:28%;bottom:28%;width:1px;background:#d9b67e55}
+.jeju-game .jj-lines li.wait{color:#f4e6c9}
+.jeju-game .jj-lines li.now{color:#2b2018;background:linear-gradient(180deg,#f7e2ad,#e5c27c);box-shadow:0 0 0 2px #fff1cc66,0 3px 10px #0a1a2290;transform:translateY(-1px);animation:jj-now 1.6s ease-in-out infinite}
+.jeju-game .jj-lines li.got{color:#9fb3a8}
+.jeju-game .jj-lines li.got .jj-word{text-decoration:none;opacity:.8}
+.jeju-game .jj-check{font-family:"Noto Sans KR",sans-serif;font-size:.7em;color:#a9d6b8;animation:jj-stamp .35s ease-out both}
+
+.jeju-game .jj-meter-head{display:flex;flex-direction:column;gap:.2cqh}
+.jeju-game .jj-meter-head b{font-family:var(--jj-serif);font-size:clamp(12px,min(3.4cqh,1.25cqw),20px);color:#f9e8c4;letter-spacing:.06em}
+.jeju-game .jj-meter-head span{font-size:clamp(10px,min(2.7cqh,1cqw),15px);color:#e4d2ae}
+.jeju-game .jj-gauge{position:relative;height:clamp(8px,2.4cqh,16px);border-radius:99px;background:#0c1d24d9;border:1px solid #d9b67e99;overflow:hidden;box-shadow:inset 0 1px 3px #000a}
+.jeju-game .jj-gauge-fill{position:absolute;inset:0;transform-origin:left center;background:linear-gradient(90deg,#4fa39a,#9fd2a5 55%,#f1d48a);transition:transform .18s linear}
+.jeju-game .jj-meter.low .jj-gauge{border-color:#e0806c;animation:jj-warn .8s ease-in-out infinite}
+.jeju-game .jj-meter.low .jj-gauge-fill{background:linear-gradient(90deg,#b4523f,#e2895f)}
+
+/* 낱말 덩어리는 절대 줄 중간에서 쪼개지지 않는다 */
+.jeju-game .jj-chunk{white-space:nowrap}
+.jeju-game .jj-chunk + .jj-chunk::before{content:" ";white-space:normal}
+
+/* ---------- 절 완성 자막 ---------- */
+.jeju-game .jj-caption{position:absolute;z-index:3;left:50%;top:47%;transform:translate(-50%,-50%);max-width:82%;text-align:center;pointer-events:none;
+  padding:1.6cqh 2.4cqw;border-radius:6px;background:radial-gradient(ellipse at center,rgba(12,30,38,.78),rgba(12,30,38,.0) 72%);animation:jj-caption 1.25s ease-out both}
+.jeju-game .jj-caption p{font-family:var(--jj-serif);font-weight:700;color:#fff3d6;font-size:clamp(16px,min(6.4cqh,2.6cqw),42px);letter-spacing:.04em;text-shadow:0 2px 14px #071721;word-break:keep-all}
+.jeju-game .jj-caption small{display:block;margin-top:.8cqh;color:#e9c98d;font-size:clamp(11px,min(3cqh,1.15cqw),18px);letter-spacing:.16em}
+
+/* ---------- 안내·결과 패널 (마스터의 미색 패널과 같은 톤) ---------- */
+.jeju-game .jj-overlay{position:absolute;inset:0;z-index:5;display:grid;place-items:center;padding:3cqh 3cqw;background:rgba(8,20,28,.28);animation:jj-fade .3s ease-out both}
+.jeju-game .jj-panel{position:relative;width:min(62cqw,760px);max-height:100%;overflow:auto;text-align:center;color:#423126;
+  padding:clamp(10px,3.6cqh,34px) clamp(16px,3.2cqw,44px);border:1px solid #b99a69;border-radius:8px;
+  background:linear-gradient(140deg,#fff0d5f7,#ead1aaf7);box-shadow:inset 0 0 0 4px #e7cfac,inset 0 0 0 5px #b79b7290,0 10px 45px #111b2c88;
+  scrollbar-width:thin}
+.jeju-game .jj-small{width:min(48cqw,560px)}
+.jeju-game .jj-kicker{font-weight:600;font-size:clamp(10px,min(2.8cqh,1.05cqw),15px);letter-spacing:.2em;color:#946749}
+.jeju-game .jj-panel h2{margin:.4cqh 0 1.1cqh;font-family:var(--jj-serif);font-weight:700;font-size:clamp(20px,min(8cqh,3cqw),46px);letter-spacing:-.03em;color:#493327;line-height:1.2}
+.jeju-game .jj-panel p{margin:0;font-size:clamp(12px,min(3.5cqh,1.28cqw),19px);line-height:1.65;color:#5f4937;word-break:keep-all}
+.jeju-game .jj-panel b{color:#7b3f2c}
+.jeju-game .jj-lead{font-family:var(--jj-serif)}
+.jeju-game .jj-rules{list-style:none;margin:1.6cqh 0 1.3cqh;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:.8cqw}
+.jeju-game .jj-rules li{display:flex;flex-direction:column;gap:.4cqh;padding:1.1cqh .8cqw;border-radius:6px;background:#fff8ea;border:1px solid #d8bf97;
+  font-size:clamp(11px,min(3cqh,1.1cqw),16px);color:#5f4937;line-height:1.35;word-break:keep-all}
+.jeju-game .jj-rules span{font-weight:700;font-size:1.05em}
+.jeju-game .jj-rules .ok{color:#2f6a55}
+.jeju-game .jj-rules .no{color:#a2473a}
+.jeju-game .jj-rules .re{color:#7a5a32}
+.jeju-game .jj-controls{display:flex;flex-wrap:wrap;justify-content:center;gap:.6cqh 1.6cqw;margin-bottom:1.4cqh;font-size:clamp(11px,min(3cqh,1.08cqw),16px);color:#5f4937}
+.jeju-game kbd{display:inline-block;min-width:1.7em;padding:.08em .4em;margin:0 .12em;border-radius:4px;border:1px solid #a88d66;border-bottom-width:3px;background:#fffaf0;
+  font:700 .92em "Noto Sans KR","Malgun Gothic",sans-serif;color:#4b3626;text-align:center}
+.jeju-game .jj-goal{margin-bottom:.4cqh!important}
+.jeju-game .jj-note{margin-top:1.2cqh!important;font-size:clamp(10px,min(2.6cqh,.95cqw),14px)!important;color:#8a7158!important}
+.jeju-game .jj-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:.8cqw;margin-top:1.8cqh}
+.jeju-game .jj-btn{min-height:clamp(34px,8cqh,52px);padding:0 clamp(14px,2cqw,30px);font:700 clamp(13px,min(3.6cqh,1.3cqw),20px) "Noto Sans KR","Malgun Gothic",sans-serif;
+  border:1px solid #d9b47b;border-radius:3px;background:linear-gradient(135deg,#c5a16a,#8f633e);color:#fff6df;cursor:pointer;
+  box-shadow:inset 0 0 0 3px #f9e5b52a,0 4px 12px #00101440;transition:transform .15s,background .15s;white-space:nowrap}
+.jeju-game .jj-btn:hover{transform:translateY(-2px);background:#d1aa71;color:#233533}
+.jeju-game .jj-btn:focus-visible{outline:2px solid #2f6a66;outline-offset:3px}
+.jeju-game .jj-btn.sub{background:#163239;border-color:#c3ad7a;color:#f2dfb9}
+.jeju-game .jj-btn.sub:hover{background:#3d5b59;color:#fff}
+.jeju-game .jj-failed h2{color:#7b3326}
+
+.jeju-game .jj-overlay-clear{background:rgba(8,20,28,.4)}
+.jeju-game .jj-clear{width:min(80cqw,980px);display:flex;align-items:flex-end;gap:2cqw;text-align:left}
+.jeju-game .jj-explorer{flex:none;width:clamp(60px,11cqw,150px);max-height:70cqh;object-fit:contain;filter:drop-shadow(0 8px 10px #4a33232e);align-self:flex-end}
+.jeju-game .jj-clear-body{flex:1;min-width:0}
+.jeju-game .jj-clear h2{margin-bottom:1cqh}
+.jeju-game .jj-song{columns:2;column-gap:2.4cqw;padding:1.4cqh 1.4cqw;border-radius:6px;background:#fff8ea;border:1px solid #d8bf97}
+.jeju-game .jj-song p{break-inside:avoid;font-family:var(--jj-serif);font-size:clamp(11px,min(3.3cqh,1.2cqw),18px)!important;line-height:1.6!important;color:#3f2f24!important;margin:0 0 .5cqh!important}
+.jeju-game .jj-song em{font-style:normal;font-family:"Noto Sans KR",sans-serif;font-size:.72em;font-weight:700;color:#8a3f33;margin-right:.5em;letter-spacing:.08em}
+.jeju-game .jj-reflect{margin-top:1.4cqh!important;font-family:var(--jj-serif);color:#6a4b33!important}
+.jeju-game .jj-result{display:flex;flex-wrap:wrap;align-items:center;gap:.6cqh 1.6cqw;margin-top:1.2cqh;font-size:clamp(11px,min(3cqh,1.1cqw),16px);color:#6a5139}
+.jeju-game .jj-result b{color:#493327}
+.jeju-game .jj-stars i{font-style:normal;font-size:1.5em;color:#d8c8ae;margin-right:.1em}
+.jeju-game .jj-stars i.on{color:#c98d2e;text-shadow:0 1px 0 #fff6}
+.jeju-game .jj-clear .jj-actions{justify-content:flex-end}
+
+@keyframes jj-drift{from{transform:scale(1.02) translateX(0)}to{transform:scale(1.04) translateX(-.6%)}}
+@keyframes jj-now{0%,100%{box-shadow:0 0 0 2px #fff1cc66,0 3px 10px #0a1a2290}50%{box-shadow:0 0 0 4px #fff1cc33,0 3px 10px #0a1a2290}}
+@keyframes jj-stamp{from{transform:scale(1.8);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes jj-warn{50%{box-shadow:0 0 0 3px #e0806c55,inset 0 1px 3px #000a}}
+@keyframes jj-caption{0%{opacity:0;transform:translate(-50%,-40%)}18%{opacity:1;transform:translate(-50%,-50%)}78%{opacity:1}100%{opacity:0;transform:translate(-50%,-58%)}}
+@keyframes jj-fade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.jeju-game .jj-art,.jeju-game .jj-lines li.now,.jeju-game .jj-meter.low .jj-gauge{animation:none}}
+
+.jeju-game .jj-explorer{width:clamp(46px,10cqw,135px);aspect-ratio:1;object-fit:cover;object-position:50% 40%;border-radius:50%;border:2px solid #ba9869;align-self:center;box-shadow:0 3px 12px #76583a55}

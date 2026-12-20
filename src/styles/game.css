@@ -138,3 +138,78 @@ button.dialogue{color:#f7e9d0!important;z-index:12!important}.dialogue .speech p
 .ending-quote.library-end p{letter-spacing:.2em}
 .ending-scene .book-title{position:absolute;left:70.4%;top:40.4%;width:5.4%;height:33.6%;z-index:2;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;font-family:'Nanum Myeongjo','Noto Serif KR',serif;font-weight:800;font-size:clamp(16px,2.35vw,34px);letter-spacing:.14em;color:#2b1f18;opacity:.86;mix-blend-mode:multiply;pointer-events:none;animation:book-title-in 1.2s ease-out both}
 @keyframes book-title-in{from{opacity:0}to{opacity:.86}}
+
+/* Final expansion — six chapters, five lotus pieces, adaptive reusable panels. */
+.piece-art.piece-chungcheong:not(.piece-empty){filter:hue-rotate(23deg) saturate(.86) brightness(1.13)!important}
+.piece-art.piece-jeju:not(.piece-empty){filter:hue-rotate(-48deg) saturate(.78) brightness(1.11)!important}
+.piece-art.piece-chungcheong.piece-empty{filter:hue-rotate(12deg) saturate(.85)!important}
+.piece-art.piece-jeju.piece-empty{filter:hue-rotate(274deg) saturate(.70)!important}
+.inventory .slots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.45cqw}
+.map-sidebar .inventory .slot{width:100%;height:auto;aspect-ratio:1/1;min-width:0}
+.map-sidebar .inventory{padding:.65cqw .8cqw}
+.map-sidebar .map-card {padding:.8cqw}
+.map-sidebar .map-card .map-explorer{width:4.6cqw;height:5.5cqw}
+.map-card .map-toc{padding:.4cqw}
+.map-card .map-toc li{gap:.2cqw;line-height:1.32;font-size:.88cqw}
+.map-card .map-toc .toc-work{min-width:0;white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+.map-card .map-toc .toc-place{display:none}
+.map-card .map-toc .toc-no{flex-shrink:0;min-width:2.15cqw}
+.map-card .map-toc .toc-state{flex-shrink:0;font-size:.62cqw}
+.prologue-toc{width:29cqw;top:10%}
+.prologue-toc .toc-work{white-space:normal;word-break:keep-all}
+.prologue-toc li{font-size:1.25cqw;line-height:1.65}
+.stage-footer .slots{gap:.45cqw}
+.result-panel{width:52%}
+.result-panel .records>div{padding:.42cqw .9cqw!important}
+.result-panel .records{margin:.65cqw 0}
+.result-panel .inventory{margin:.65cqw auto}
+.result-panel h2{font-size:2.75cqw}
+.reward-panel .slot{width:3.9cqw;height:3.9cqw}
+.reward-panel .reward-meaning{word-break:keep-all;line-height:1.45}
+.res-word{transform:translateX(-50%);top:16%;font-size:2cqw;letter-spacing:.17em}
+.res-word.gangwon{left:13%;right:auto;top:20%}
+.res-word.chungcheong{left:27%;top:9%;animation-delay:.38s}
+.res-word.gyeongsang{left:50%;top:5%;animation-delay:.56s}
+.res-word.jeolla{left:73%;right:auto;top:9%;animation-delay:.74s}
+.res-word.jeju{left:87%;top:20%;animation-delay:.92s}
+.resonating .inventory .slot.owned:nth-child(4){animation-delay:.75s}
+.resonating .inventory .slot.owned:nth-child(5){animation-delay:1s}
+.ending-quote.library-end .kicker{max-width:84%;margin:0 auto;line-height:1.5;font-size:1.06cqw;letter-spacing:.07em}
+.five-palace .puzzle-head{top:6.5%!important}
+.five-puzzle-grid{position:absolute!important;left:12%;right:12%;top:28%;height:31%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.05cqw;z-index:4}
+.five-puzzle-slot{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.25cqw;min-width:0;min-height:0;position:relative;border:1px dashed #e5cb9b80;border-radius:.7cqw;background:linear-gradient(165deg,#092b3ce6,#194253ad);color:#fff3db;font:600 1.1cqw/1.4 "Noto Sans KR",sans-serif;box-shadow:inset 0 0 0 3px #15324455;transition:background .18s,border-color .18s,box-shadow .18s;touch-action:manipulation}
+.five-puzzle-slot img{width:88%;height:75%;object-fit:contain;pointer-events:none;opacity:.7}
+.five-puzzle-slot.filled{border:1px solid #e4c48f;background:radial-gradient(ellipse,#b376604f,#163d4cf0);box-shadow:inset 0 0 1.4cqw #f9c38e40,0 0 1.3cqw #e5c09225}
+.five-puzzle-slot.filled img{opacity:1;animation:receive .55s both}
+.five-puzzle-slot.filled span{color:#ffdda0}
+.five-puzzle-slot:not(:disabled):hover,.five-puzzle-slot.matching{border-color:#ffdda2;box-shadow:0 0 1.1cqw #edc78655,inset 0 0 1cqw #edc78622}
+.five-palace .five-puzzle-tray{bottom:4%!important}
+.five-palace .tray-piece{width:10cqw!important;height:9.4cqw!important}
+.five-palace .tray-piece img{width:7cqw!important;height:6.4cqw!important}
+.five-palace .tray-piece small{font-size:1cqw!important}
+.five-drag{position:fixed!important;width:9.2cqw;height:10cqw;transform:translate(-50%,-50%);pointer-events:none;z-index:60;filter:drop-shadow(0 0 13px #ffe7bf88)}
+.five-drag img{width:100%;height:100%;object-fit:contain}
+.five-ritual{position:absolute!important;inset:0;pointer-events:none;z-index:4}
+.five-flower{position:absolute;left:50%;top:21%;width:53cqw;height:31cqw;transform:translateX(-50%);filter:drop-shadow(0 0 1.8cqw #ffcfb26b)}
+.five-flower-halo{position:absolute;inset:-5cqw;background:radial-gradient(ellipse at 50% 61%,#fff5cf9c 0%,#f6d2b159 30%,transparent 68%);animation:glow 2.4s both}
+.five-flower-leaves{position:absolute;left:9%;right:9%;bottom:8%;height:22%;border-radius:80% 80% 70% 70%;background:radial-gradient(ellipse at 50% 20%,#b8d2a4,#5b967a 40%,#225b5a 80%);box-shadow:inset 0 .3cqw .8cqw #c7e1af55,0 .5cqw 1cqw #0b263b9a;transform:perspective(50cqw) rotateX(41deg)}
+.flower-petal{position:absolute;left:50%;bottom:14%;width:21cqw;height:23cqw;transform-origin:50% 89%;animation:five-bloom 1.3s both}
+.flower-petal img{width:100%;height:100%;object-fit:contain}
+.flower-gangwon{left:7%;bottom:13%;transform:rotate(-25deg);z-index:2}
+.flower-chungcheong{left:21%;bottom:18%;transform:rotate(10deg);z-index:3}
+.flower-gyeongsang{left:30%;bottom:23%;z-index:5}
+.flower-jeolla{left:59%;bottom:13%;transform:rotate(25deg);z-index:2}
+.flower-jeju{left:40%;bottom:18%;transform:rotate(-10deg);z-index:3}
+.five-flower-core{position:absolute;left:42%;right:42%;bottom:12%;height:8%;z-index:6;background:radial-gradient(ellipse,#fff0ab,#e49e6a 50%,transparent 75%);border-radius:50%;filter:blur(.2cqw)}
+@keyframes five-bloom{from{opacity:.15;scale:.68;filter:brightness(1.9)}to{opacity:1;scale:1;filter:brightness(1)}}
+.five-ritual.promise .five-flower{top:40%;width:45cqw;height:25cqw;animation:none;scale:.84;transform-origin:0 50%}
+.five-ritual.promise .flower-petal{animation:none;width:18cqw;height:19cqw}
+.five-ritual.promise .five-flower-halo{animation:none}
+.five-girl{position:absolute;left:50%;bottom:20%;height:44%;max-width:25%;transform:translateX(-50%);object-fit:contain;z-index:6;animation:girl-reveal-v6 1.2s both;filter:drop-shadow(0 0 1.1cqw #ffe8b862)}
+@media(prefers-reduced-motion:reduce){.flower-petal,.five-flower-halo,.five-girl{animation:none}}
+/* Keep the skip control accessible above the expanded six-chapter table. */
+.prologue-toc{top:16%;width:27cqw;right:4%}
+.prologue .skip{z-index:8}
+
+.map-card h3{font-size:1.35cqw;line-height:1.28;word-break:keep-all;overflow-wrap:anywhere}
+.map-card h3 small{display:block;font:600 .8cqw/1.4 "Noto Sans KR",sans-serif;color:#98744d;margin-bottom:.2cqw}

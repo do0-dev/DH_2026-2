@@ -1,19 +1,18 @@
 import { asset } from '../assets';
 import type { Screen } from '../types/game';
+import { ORDER as REGIONS } from './progress';
+import { piecePath } from '../components/PieceArt';
 
 const painted = (names: string[]) => names.map(n => asset(`painted/${n}.jpg`));
-const pieces = ['gangwon', 'jeolla', 'gyeongsang'].flatMap(r => [
-  asset(`lotus-pieces/${r}.png`),
-  asset(`lotus-pieces/${r}-slot.png`),
-]);
+const pieces = REGIONS.flatMap(r => [piecePath(r), piecePath(r, true)]);
 
 // Art needed by each screen, so the next scene can be fetched and decoded before the switch.
 const SCREEN_ART: Partial<Record<Screen, string[]>> = {
   title: painted(['title']),
   prologue: painted(['library-awake', 'library-sleep', 'dream-alone', 'dream-father']),
   map: [...painted(['map']), ...pieces],
-  intro: painted(['gangwon-intro', 'jeolla-intro', 'gyeongsang-intro', 'portrait-explorer']),
-  reward: [...painted(['gangwon-moon', 'gyeongsang-intro', 'jeolla-intro', 'resonance']), ...pieces],
+  intro: painted(['gangwon-intro', 'jeolla-intro', 'gyeongsang-intro', 'chungcheong-intro', 'jeju-intro', 'portrait-explorer']),
+  reward: [...painted(['gangwon-moon', 'gyeongsang-intro', 'jeolla-intro', 'chungcheong-intro', 'jeju-intro', 'resonance']), ...pieces],
   palace: painted(['palace', 'palace-king', 'lotus-rise', 'portrait-king', 'portrait-simcheong', 'simcheong-sprite']),
   ending: painted(['reunion', 'eyes-open', 'library-sleep', 'library-wake', 'portrait-father', 'portrait-father-open']),
 };

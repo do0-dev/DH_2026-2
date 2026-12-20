@@ -74,7 +74,8 @@
 .jeolla-game .jg-result-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:24px}
 .jeolla-game .jg-result>small{display:block;margin-top:16px;color:#b9b1a3;font-size:10px;line-height:1.6}
 .jeolla-game .jg-lotus-light{width:62px;height:62px;margin:18px auto 0;border-radius:50%;background:radial-gradient(circle,#fff2d9 0 7%,#f3c1cc 10% 18%,rgba(241,180,199,.35) 32%,transparent 70%);filter:drop-shadow(0 0 18px #f3b8c7);animation:jg-bloom 3s ease-in-out infinite}
-@keyframes jg-explorer-float{from{transform:translateY(0)}to{transform:translateY(-7px)}}\n@keyframes jg-breathe{from{transform:scale(1.025) translate3d(0,0,0)}to{transform:scale(1.09) translate3d(-.4%,.3%,0)}}
+@keyframes jg-explorer-float{from{transform:translateY(0)}to{transform:translateY(-7px)}}
+@keyframes jg-breathe{from{transform:scale(1.025) translate3d(0,0,0)}to{transform:scale(1.09) translate3d(-.4%,.3%,0)}}
 @keyframes jg-target{0%,100%{transform:scale(.94);opacity:.35}50%{transform:scale(1.12);opacity:.85}}
 @keyframes jg-glint{0%{transform:translateX(-140%)}100%{transform:translateX(480%)}}
 @keyframes jg-pop{0%{opacity:0;transform:translateY(8px) scale(.8)}35%{opacity:1;transform:translateY(0) scale(1.12)}100%{opacity:1;transform:scale(1)}}

@@ -6,9 +6,11 @@
 
 | 팀원 지역 | 작업 폴더 | 자동 지급 보상 |
 |---|---|---|
-| 강원 | `src/games/gangwon/` | 왼쪽 꽃잎 |
-| 전라 | `src/games/jeolla/` | 중앙 꽃잎 |
-| 경상 | `src/games/gyeongsang/` | 오른쪽 꽃잎 |
+| 강원 | `src/games/gangwon/` | 희망 |
+| 충청 | `src/games/chungcheong/` | 기억 |
+| 경상 | `src/games/gyeongsang/` | 의지 |
+| 전라 | `src/games/jeolla/` | 사랑 |
+| 제주 | `src/games/jeju/` | 공감 |
 
 ## 1. 공통 계약
 

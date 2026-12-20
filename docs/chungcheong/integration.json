@@ -1,0 +1,34 @@
+{
+  "region": "chungcheong",
+  "NAMES": "충청",
+  "WORKS": "곰나루터의 유래",
+  "VALUES": "기억",
+  "PIECES": "기억의 조각",
+  "PIECE_MEANING": "한 이름 뒤에 남은 여러 삶과 목소리를 다음 사람에게 전하는 마음",
+  "ENTRY_LINE": "「책장 사이에 강물이 번졌어. 공주 금강이라는데, 나루 이름만 지워져 있네.」",
+  "CLEAR_LINES": [
+    {
+      "speaker": "나",
+      "text": "「곰나루. 이제 이 이름을 들으면 굴을 막았던 바위도, 그 앞에 놓인 두 아이도 떠오를 거야.」",
+      "portrait": "explorer"
+    },
+    {
+      "speaker": "나",
+      "text": "「누군가 청이 이야기를 딱 한 줄로 남긴다면, 정작 청이가 했던 말은 어디로 갈까?」",
+      "portrait": "explorer"
+    },
+    {
+      "speaker": "나",
+      "text": "「청아, 널 데리러 갈게. 그다음 이야기는 네가 직접 들려줘.」",
+      "portrait": "explorer"
+    }
+  ],
+  "source": {
+    "title": "곰나루터의 유래",
+    "teller": "안희철",
+    "collected": "2013-01-25",
+    "collectionPlace": "경기도 광명시 소하2동",
+    "setting": "공주 금강",
+    "url": "https://kdp.aks.ac.kr/inde/gubi?id=POKS.GUBI.GUBI.2_23095"
+  }
+}

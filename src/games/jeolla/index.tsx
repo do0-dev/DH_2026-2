@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import type { GameProps } from '../../types/game';
 import { sound } from '../../state/audio';
+import { asset } from '../../assets';
 import beatmap from './beatmap.json';
 import './game.css';
 
@@ -17,7 +18,7 @@ type Note = { id: number; time: number; phase: number; bpm: number; accent: bool
 type Mark = { result: Result; delta: number | null };
 type Load = 'loading' | 'ready' | 'error';
 
-const AUDIO_URL = `/assets/audio/${beatmap.audioFile}`;
+const AUDIO_URL = asset(`audio/${beatmap.audioFile}`);
 const NOTES = beatmap.notes as Note[];
 const COUNT_IN = beatmap.countInSeconds;
 const PERFECT = beatmap.suggestedScoring.perfectWindowMs / 1000;

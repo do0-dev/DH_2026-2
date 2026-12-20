@@ -2,10 +2,11 @@ import React from 'react';
 import { Background, Button } from './Common';
 import DialogueBox from './DialogueBox';
 import BookToc from './BookToc';
+import { CHAPTERS } from '../state/progress';
 
 const library = [
   { speaker: '나', text: '「오늘 읽을 책은 『한국고전모음』… 일단 목차부터 볼까.」', portrait: 'student-portrait' },
-  { speaker: '나', text: '「관동별곡, 누항사, 춘향전, 심청전……」', portrait: 'student-portrait' },
+  { speaker: '나', text: '「관동별곡, 곰나루터의 유래, 누항사, 춘향전, 시집살이노래… 마지막은 심청전이네.」', portrait: 'student-portrait' },
   { speaker: '나', text: '「…잠깐. 이걸 오늘 다 읽어야 한다고?」', portrait: 'student-portrait' },
   { speaker: '나', text: '「딱 오 분만. 잠깐만 눈 좀 붙이고 읽어야겠다.」', portrait: 'student-portrait' },
 ];
@@ -15,9 +16,9 @@ const lines = [
   { speaker: '심봉사', text: '내 딸 청이가 나를 위해 인당수에 몸을 던졌네.', portrait: 'father' },
   { speaker: '심봉사', text: '그 아이를 다시 만날 수만 있다면… 무엇이든 할 텐데.', portrait: 'father' },
   { speaker: '나', text: '「심봉사…? 그럼 여긴 책의 마지막 장, 심청전 속이잖아.」', portrait: 'explorer' },
-  { speaker: '심봉사', text: '청이를 다시 지상으로 데려오려면, 세 이야기 속에 흩어진 연꽃 조각을 모아야 한다네.', portrait: 'father' },
-  { speaker: '심봉사', text: '그 조각에는 희망과 의지, 그리고 사랑이 깃들어 있지. 셋이 모두 모이면 용궁으로 가는 길이 열릴 걸세.', portrait: 'father' },
-  { speaker: '나', text: '「세 이야기라면… 아까 목차에서 본 관동별곡, 누항사, 춘향전?」', portrait: 'explorer' },
+  { speaker: '심봉사', text: '청이를 다시 지상으로 데려오려면, 다섯 이야기 속에 흩어진 연꽃 조각을 모아야 한다네.', portrait: 'father' },
+  { speaker: '심봉사', text: '그 이야기에는 희망과 기억, 의지와 사랑, 그리고 공감이 깃들어 있지. 모두 모으면 용궁으로 가는 길이 열릴 걸세.', portrait: 'father' },
+  { speaker: '나', text: '「다섯 이야기라면… 아까 책의 목차에서 본 그 작품들인가 봐. 한 장씩 따라가 보자.」', portrait: 'explorer' },
   { speaker: '심봉사', text: '부디… 우리 청이를 찾아 주게.', portrait: 'father' },
   { speaker: '나', text: '걱정하지 마세요. 제가 꼭 찾아올게요.', portrait: 'explorer' },
 ];
@@ -39,7 +40,7 @@ export default class Prologue extends React.Component<{ onDone: () => void }, { 
       <Background name={background} className={'prologue ' + phase}>
         <div className="scene-label">{phase === 'dream' ? '서장 · 책 속의 부탁' : '서장 · 도서관'}</div>
         <div className="skip"><Button sub onClick={this.props.onDone}>건너뛰기</Button></div>
-        {phase === 'library' && line < 3 && <BookToc className="prologue-toc" revealed={line === 0 ? 0 : 4} />}
+        {phase === 'library' && line < 3 && <BookToc className="prologue-toc" revealed={line === 0 ? 0 : CHAPTERS.length} />}
         {phase === 'dream' && <DialogueBox key="dream" lines={lines} onLine={(i) => this.setState({ line: i })} onDone={this.props.onDone} />}
         {phase === 'library' && <DialogueBox key="library" lines={library} onLine={(i) => this.setState({ line: i })} onDone={this.sleep} />}
         {phase === 'sleep' && (

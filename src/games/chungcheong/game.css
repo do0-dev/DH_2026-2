@@ -1,0 +1,403 @@
+/* 모든 치수는 바깥 16:9 프레임이 아니라 실제 플레이 영역을 기준으로 한다. */
+.chungcheong-game {
+  position: relative;
+  isolation: isolate;
+  container: cc / size;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #112535;
+  color: #fff0d4;
+  text-align: left;
+  font: 400 16px/1.5 "Nanum Myeongjo","Noto Serif CJK KR",Batang,serif;
+  --cc-ui: "Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",sans-serif;
+  --cc-gold: #ecce93;
+  --cc-teal: #acede2;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  user-select: none;
+  outline: 0;
+}
+.chungcheong-game * { box-sizing: border-box; }
+.chungcheong-game :is(h2,h3,p) { margin: 0; padding: 0; font: inherit; }
+.chungcheong-game button {
+  margin: 0; padding: 0; color: inherit; font: inherit; cursor: pointer;
+  appearance: none; background: none; border: none; touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.chungcheong-game button:disabled {cursor:default}
+.chungcheong-game button:focus-visible { outline: 3px solid #ffdf92; outline-offset: 2px; z-index: 3; }
+.chungcheong-game img { display: block; pointer-events: none; -webkit-user-drag: none; }
+.chungcheong-game .cc-paint {
+  position: absolute; top: 50%; left: 79%;
+  transform: translate(-79%, -50%);
+  width: max(100cqw,232.85cqh);
+  aspect-ratio: 1914 / 822; z-index: -4;
+}
+.chungcheong-game .cc-paint img { width: 100%; }
+.chungcheong-game .cc-shade {
+  position: absolute; inset: 0; z-index: -3;
+  background: linear-gradient(90deg,rgba(7,25,37,.94),rgba(15,31,49,.72) 37%,rgba(12,29,42,.06) 70%);
+}
+.chungcheong-game .cc-ink {
+  position: absolute; top: 57.4%; left: 79.45%; transform: translate(-50%,-50%) rotate(-1deg);
+  display: block; font-size: max(4.55cqw,10.6cqh); line-height: 1; font-weight: 800;
+  color: #331e18; letter-spacing: .07em; white-space: nowrap;
+  text-shadow: 0 1px 1px #f3c58d90; animation: cc-write .75s ease-out;
+}
+.chungcheong-game .cc-scene,.chungcheong-game .cc-after {
+  position: absolute; inset: 0; display: flex; align-items: center;
+  padding: 3cqh 6.8cqw;
+}
+.chungcheong-game .cc-copy {
+  position: relative; z-index: 1; max-width: 65%;
+  text-shadow: 0 2px 8px #08142290; animation: cc-open .34s ease-out;
+}
+.chungcheong-game .cc-label {
+  display: flex; align-items: center; gap: 1.12cqw; color: var(--cc-gold);
+  font: 600 max(12px,min(1.4cqw,3.3cqh))/1.35 var(--cc-ui); letter-spacing: .105em;
+}
+.chungcheong-game .cc-label::before { content: ""; height: 1px; width: 3cqw; background: currentColor; }
+.chungcheong-game .cc-copy h2 {
+  margin: 3.4cqh 0 3.6cqh -.05em; font-weight: 800; line-height: 1.16;
+  font-size: min(5.5cqw,12.2cqh); letter-spacing: -.055em;
+}
+.chungcheong-game .cc-copy p {
+  font-weight: 700; font-size: max(13px,min(1.88cqw,4.6cqh));
+  line-height: 1.76; letter-spacing: -.03em;
+}
+.chungcheong-game .cc-primary {
+  margin-top: 6cqh; display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; padding: 2.15cqh 1.9cqw; gap: 1.6cqw; border-radius: 4px;
+  font-size: max(14px,min(1.57cqw,3.8cqh)); font-weight: 800; line-height:1.15;
+  color: #182f36; background: #f3dfb6; box-shadow: 0 3px 12px #06162248;
+  border: 1px solid #ffe6b7; transition: background-color .16s;
+}
+.chungcheong-game .cc-arrow {width: 1.2em; height: 1.2em; flex: none;}
+.chungcheong-game .cc-primary:hover {background: #fff1ce;}
+.chungcheong-game .cc-primary:active {transform: translateY(1px);}
+.chungcheong-game .cc-context .cc-copy h2 {font-size: min(4.3cqw,9.8cqh);}
+.chungcheong-game .cc-context p {font-size: max(12px,min(1.68cqw,4cqh));}
+.chungcheong-game .cc-tutorial {
+  display: flex; gap: 1.1cqw; align-items: center; color: #f5e7cd;
+  font: 500 max(12px,min(1.23cqw,3.1cqh))/1.58 var(--cc-ui);
+  margin-top: 4cqh;
+}
+.chungcheong-game .cc-tutorial img {
+  height: min(12cqh,5.3cqw); width: min(12cqh,5.3cqw); object-fit: cover;
+  object-position: center 8%; border-radius: 50%; border: 1px solid #cda673;
+  background: #364c55;
+}
+.chungcheong-game .cc-context .cc-primary {margin-top: 4cqh;}
+.chungcheong-game[data-page="arrange"] .cc-shade {
+  background: linear-gradient(180deg,#0d202dce,#0a242f9c 36%,#0d2331c4 58%,#0c202ae6);
+}
+.chungcheong-game .cc-play {
+  --gap: min(1.45cqw,3.6cqh);
+  height: 100%; width: min(92cqw,210cqh); margin: auto;
+  display: grid; grid-template-rows: 14% 26% 13% 43%; align-content: center;
+  font-family: var(--cc-ui);
+}
+.chungcheong-game .cc-goal {display: flex; align-items: center; gap: 1.4cqw; padding-bottom: 1.4cqh;}
+.chungcheong-game .cc-goal h3 {
+  font: 800 max(16px,min(2.05cqw,5cqh))/1.2 "Nanum Myeongjo","Noto Serif CJK KR",Batang,serif;
+  letter-spacing: -.04em;
+}
+.chungcheong-game .cc-meter {
+  margin-left: auto; display: flex; gap: .55em; align-items: baseline; white-space: nowrap;
+  font-size: max(12px,min(1.32cqw,3.3cqh)); color:#f7ecd6;
+}
+.chungcheong-game .cc-meter b {font-size: 1.38em; color: var(--cc-gold); font-variant-numeric: tabular-nums;}
+.chungcheong-game .cc-pause {
+  display:grid; place-items:center; width: max(44px,8cqh); height: max(44px,8cqh);
+  background: #172b39c7; border: 1px solid #e8ca935e; border-radius: 50%;
+}
+.chungcheong-game .cc-pause svg {width: 49%; height:49%;}
+.chungcheong-game .cc-pause:hover {color: var(--cc-gold); border-color: currentColor;}
+.chungcheong-game .cc-row {
+  display:grid; gap: var(--gap); grid-template-columns:repeat(5,minmax(0,1fr)); min-height: 0;
+  grid-template-rows: minmax(0,1fr);
+}
+.chungcheong-game .cc-slot {
+  position:relative; min-height:0; min-width:0; display: grid; place-items:center;
+  background: #122936ba; border-radius: min(.6cqw,8px);
+  border:1px solid #e1c18b9c; box-shadow: inset 0 0 0 4px #10223080,inset 0 0 0 5px #dbb97c26;
+  transition: background-color .16s;
+}
+.chungcheong-game .cc-slot:not(:last-child)::after {
+  content:""; position:absolute; width: var(--gap); height: 2px;
+  left: calc(100% + 1px); top: 50%; background: #cab28a99; pointer-events:none;
+}
+.chungcheong-game .cc-slot.cc-linked::after { background: var(--cc-teal); }
+.chungcheong-game .cc-slot span {
+  font: 400 max(19px,min(3.05cqw,7.7cqh))/1 Georgia,serif; color: #edd4ac;
+  position: absolute; display: flex; align-items:center; justify-content:center; gap: .7cqw;
+}
+.chungcheong-game .cc-slot:not(.cc-fixed) span::before,
+.chungcheong-game .cc-slot:not(.cc-fixed) span::after {content:""; width: 1.5cqw; height: 1px; background: #dbc28e77;}
+.chungcheong-game .cc-slot:is(.cc-over,:enabled:hover) { background:#22525af0; border-color:#ffdfa2; }
+.chungcheong-game .cc-slot.cc-over {outline:2px solid #ffdfa2;outline-offset:1px;}
+.chungcheong-game .cc-slot.cc-fixed {
+  background:#152d33; border-color:#eed7a1; overflow:visible;
+}
+.chungcheong-game .cc-fixed img {
+  position:absolute; width:100%; height:100%; inset:0; object-fit:contain; border-radius:inherit;
+  animation: cc-seat .26s ease-out;
+}
+.chungcheong-game .cc-fixed span {
+  font-size: max(12px,min(1.3cqw,3cqh)); background:#102734; border: 1px solid #dbc391;
+  width:1.65em; height:1.65em; border-radius:50%; top: .38em; left:.38em;
+}
+.chungcheong-game .cc-hint {
+  display:flex; align-items:center; justify-content:center; text-align:center; gap:1.1em;
+  font: 500 max(12px,min(1.35cqw,3.35cqh))/1.42 var(--cc-ui); text-shadow: 0 1px 5px #081923;
+  color:#fff1d6;
+}
+.chungcheong-game .cc-hint b {flex:none; color:var(--cc-teal);}
+.chungcheong-game .cc-hint.cc-miss b {color:#ffce9a;}
+.chungcheong-game .cc-tray {padding-bottom:1.5cqh; align-items:start;}
+.chungcheong-game .cc-card {
+  min-width:0; min-height:0; position:relative; touch-action:none; cursor:grab;
+  display:flex; flex-direction:column; align-items:stretch; justify-content:space-between;
+  background:#f3e4c6; color:#1f3036; box-shadow:0 .7cqh 1.4cqh #0004;
+  border-radius: min(.52cqw,7px); border: 1px solid #dcc497; padding: min(.35cqw,.83cqh);
+  transition:transform .18s, box-shadow .18s;
+}
+.chungcheong-game .cc-card img { width:100%; height:auto; border-radius:min(.25cqw,4px); }
+.chungcheong-game .cc-card span {
+  font-family: "Gowun Batang","Nanum Myeongjo","Noto Serif CJK KR",Batang,serif;
+  display:block; padding: 1cqh 0 .65cqh; line-height:1.38; font-weight:700; white-space:nowrap;
+  font-size: max(12px,min(1.42cqw,3.36cqh)); letter-spacing: -.033em; pointer-events:none;
+}
+@media (hover:hover) {
+  .chungcheong-game .cc-card:hover {transform:translateY(-.65cqh); background: #fff2da;}
+}
+.chungcheong-game .cc-card[aria-pressed="true"] {
+  box-shadow:0 0 0 3px #6dc8bc,0 .5cqh 1.3cqh #03171880; transform:translateY(-.65cqh);
+  background:#fcf0d7;
+}
+.chungcheong-game .cc-card.cc-lift {opacity:.3;}
+.chungcheong-game .cc-card.cc-miss {animation: cc-return .32s ease; outline: 2px solid #f4ac75; }
+.chungcheong-game .cc-empty {
+  align-self:stretch; display:grid; place-items:center; border:1px dashed #d6caa54f; border-radius:6px;
+  color:#d5cbb5; font: 500 max(12px, min(1.1cqw,2.75cqh))/1.5 var(--cc-ui);
+}
+.chungcheong-game .cc-ghost {
+  position:absolute; z-index:5; left:var(--cc-x); top:var(--cc-y);
+  transform:translate(-50%,-74%) rotate(-3deg); width:max(64px,min(15cqw,32cqh));
+  border:3px solid #fff1ce; border-radius:4px; box-shadow:0 5px 15px #06161fc9;
+}
+.chungcheong-game .cc-reveal { align-items:flex-start; padding-top: 7cqh; }
+.chungcheong-game .cc-reveal h2 {font-size:min(5.3cqw,10.6cqh); margin:2cqh 0;}
+.chungcheong-game .cc-reveal p {font-size:max(12px,min(1.63cqw,3.75cqh));}
+.chungcheong-game .cc-reveal .cc-primary {margin-top:3cqh;}
+.chungcheong-game .cc-strip {
+  position: absolute; left: 50%; transform:translateX(-50%); bottom: 4cqh;
+  display: grid; grid-template-columns: repeat(5,1fr); width:min(86.4%,170cqh);
+  border:1px solid #e6c794; box-shadow:0 3px 18px #071d2c88;
+}
+.chungcheong-game .cc-strip button {min-width: 0; position: relative;}
+.chungcheong-game .cc-strip img { width:100%; height:auto; }
+.chungcheong-game .cc-strip span {
+  display:block; padding:.5cqh 0; background:#142b34; color: #f2debd;
+  font: 500 max(12px,min(1.12cqw,2.75cqh))/1.6 var(--cc-ui);
+}
+.chungcheong-game .cc-strip button+button {border-left:1px solid #d8bb82b0;}
+.chungcheong-game .cc-strip button:hover {filter:brightness(1.15);}
+.chungcheong-game .cc-water {
+  position:absolute; inset:0 0 0 auto; width: 52%; height: 100%; object-fit:cover;
+  mask-image: linear-gradient(to right,transparent,#000 60%);
+}
+.chungcheong-game .cc-after {background:#102835;}
+.chungcheong-game .cc-after h2 {font-size:min(4.1cqw,9cqh);}
+.chungcheong-game .cc-after p {font-size:max(12px,min(1.55cqw,3.65cqh)); line-height:1.68;}
+.chungcheong-game .cc-after .cc-thought {margin-top:3cqh;color:#f3d39e;}
+.chungcheong-game .cc-after .cc-primary {margin-top:5cqh;}
+.chungcheong-game .cc-after small {
+  display:block; font: 400 max(11px,min(1.05cqw,2.6cqh))/1.5 var(--cc-ui);
+  color:#c4cdd0; margin-top:3cqh;
+}
+.chungcheong-game .cc-veil {
+  position:absolute; inset:0; display:grid; place-items:center; background:#071a29b0;
+}
+.chungcheong-game .cc-options, .chungcheong-game .cc-detail {
+  background:#132c39; border:1px solid #c5a771; border-radius:7px;
+  display:flex; gap:2cqh; padding:min(3cqw,5cqh);
+  box-shadow:0 8px 30px #09171d96; text-align:center;
+  max-height:96%; max-width:95%; overflow:auto;
+}
+.chungcheong-game .cc-options {flex-direction:column; min-width:min(90cqw,335px);}
+.chungcheong-game .cc-veil h3 {font-weight:800; font-size:max(17px,min(2.2cqw,5.1cqh));}
+.chungcheong-game .cc-options button {
+  border:1px solid #ecd3a180; border-radius:4px; font-size:max(14px,min(1.45cqw,3.7cqh));
+  min-height:44px; padding:1.75cqh 1cqw; margin:0;
+}
+.chungcheong-game .cc-options button:not(.cc-primary):hover {background:#213e48;}
+.chungcheong-game .cc-detail {width:min(82%,150cqh); align-items:center; text-align:left; gap:3cqw;}
+.chungcheong-game .cc-detail img {width:48%; height:auto;}
+.chungcheong-game .cc-detail p {margin-top:2cqh;font-size:max(13px,min(1.55cqw,4cqh));line-height:1.65;}
+.chungcheong-game .cc-detail .cc-primary {margin-top:4cqh;}
+@keyframes cc-write {from {clip-path:inset(0 100% 0 0);} to {clip-path:inset(0);}}
+@keyframes cc-seat {from {opacity:.45; transform:scale(.88);}}
+@keyframes cc-open {from {opacity:0;transform:translateY(1.2cqh);}}
+@keyframes cc-return {25% {transform:translateX(-4px);} 65% {transform:translateX(4px);}}
+@media (prefers-reduced-motion:reduce) {
+  .chungcheong-game * {animation:none!important;transition:none!important;}
+}
+
+/* 폭이 좁거나 낮으면 다섯 칸은 유지하고 아래쪽 카드만 한 장씩 넘긴다. */
+@container cc (width < 670px) or (height < 273px) {
+  .chungcheong-game .cc-play {width:94%;grid-template-rows:18% 24% 17% 37%;}
+  .chungcheong-game .cc-goal {padding:0;}
+  .chungcheong-game .cc-goal h3 {font-size:max(13px,min(3cqw,6cqh));}
+  .chungcheong-game .cc-meter span {display:none;}
+  .chungcheong-game .cc-meter {font-size:12px;}
+  .chungcheong-game .cc-hint {font-size:12px;line-height:1.32;gap:.5em;}
+  .chungcheong-game .cc-carousel {display:flex;justify-content:center;align-items:center;gap:2cqw;min-height:0;}
+  .chungcheong-game .cc-carousel>button:not(.cc-card) {
+    width:max(44px,7cqw);height:max(44px,7cqw);border-radius:50%;border:1px solid #e7c68f80;
+    background:#102735be;display:grid;place-items:center;flex:none;
+  }
+  .chungcheong-game .cc-carousel>button:disabled {opacity:.4;}
+  .chungcheong-game .cc-carousel .cc-card {
+    width:min(65cqw,104cqh); height:94%; min-height:44px; flex-direction:row; align-items:center;
+    padding:3px;gap:.35em;transform:none;box-shadow:0 0 0 1px #ebc988;border-radius:5px;
+  }
+  .chungcheong-game .cc-carousel .cc-card img {width:49%;height:100%;object-fit:contain;}
+  .chungcheong-game .cc-carousel .cc-card span {
+    flex:1;padding:0 .2em 0 0;font-size:max(12px,min(2.55cqw,3.55cqh));line-height:1.38;
+  }
+  .chungcheong-game .cc-strip span {display:none;}
+  .chungcheong-game .cc-pause {background:none;border-color:transparent;}
+  .chungcheong-game .cc-discovery {padding:2cqh 4cqw;}
+  .chungcheong-game .cc-copy {max-width:72%;}
+  .chungcheong-game .cc-copy h2 {margin:2cqh 0;}
+  .chungcheong-game .cc-copy p {line-height:1.5;}
+  .chungcheong-game .cc-tutorial {margin-top:2cqh;line-height:1.35;}
+  .chungcheong-game .cc-primary,.chungcheong-game .cc-context .cc-primary {margin-top:3cqh; padding:1cqh 3cqw;}
+  .chungcheong-game .cc-after small {margin-top:2cqh;}
+  .chungcheong-game .cc-reveal {padding-top:4cqh;}
+  .chungcheong-game .cc-options {padding:2cqh; gap:1cqh;}
+}
+@container cc (width < 450px) {
+  .chungcheong-game .cc-carousel .cc-card {width: calc(94cqw - 88px - 4cqw);}
+  .chungcheong-game .cc-carousel .cc-card img {width: min(44%,calc(100% - 10em));min-width:30%; }
+  .chungcheong-game .cc-carousel .cc-card span {letter-spacing:-.06em;}
+  .chungcheong-game .cc-strip {width:94%;}
+  .chungcheong-game .cc-strip button {min-height:44px;background:#142b34;}
+  .chungcheong-game .cc-hint b {display:none;}
+  .chungcheong-game .cc-hint.cc-miss {color:#ffddaa;}
+}
+@container cc (aspect-ratio < 17/10) {
+  .chungcheong-game .cc-paint {width:100%;left:0;top:0;transform:none;}
+  .chungcheong-game .cc-ink {font-size:4.55cqw;}
+  .chungcheong-game .cc-shade {background:linear-gradient(0deg,#112535 0%,#112535 calc(100% - 43cqw),transparent calc(100% - 26cqw));}
+  .chungcheong-game .cc-scene {align-items:flex-end; padding:0 6cqw 5cqh;}
+  .chungcheong-game .cc-copy {max-width:100%;}
+  .chungcheong-game .cc-copy h2 {font-size: min(7.5cqw,8cqh);}
+  .chungcheong-game .cc-copy p {font-size:max(12px, min(3.3cqw,3.1cqh));line-height:1.6;}
+  .chungcheong-game .cc-tutorial img {width:9cqw;height:9cqw;}
+  .chungcheong-game .cc-after {align-items:flex-end;padding-bottom:6cqh;}
+  .chungcheong-game .cc-after .cc-water {width:100%;height:50%;mask-image:linear-gradient(#000 40%,transparent);}
+  .chungcheong-game .cc-wide {display:none;}
+  .chungcheong-game .cc-reveal {padding-bottom:26cqh;}
+  .chungcheong-game .cc-reveal .cc-strip {bottom:5cqh;}
+  .chungcheong-game .cc-detail {flex-direction:column; width:90%;text-align:center;padding:5cqw;}
+  .chungcheong-game .cc-detail img {width:100%;max-height:40cqh;object-fit:contain;}
+  .chungcheong-game .cc-play {align-content:center;grid-template-rows:13% min(21%,20cqw) 15% 45%;}
+  .chungcheong-game .cc-hint {font-size: max(12px,3.35cqw);}
+  .chungcheong-game .cc-carousel .cc-card {flex-direction:column;justify-content:center;gap:1.5cqh; padding:1.1cqw;}
+  .chungcheong-game .cc-carousel .cc-card img {height:auto;max-height:65%;width:100%;min-width:100%;}
+  .chungcheong-game .cc-carousel .cc-card span {font-size:max(12px,min(4.05cqw,3.4cqh));flex:none;}
+}
+@container cc (height < 244px) and (aspect-ratio >= 17/10) {
+  .chungcheong-game .cc-play {width:96%;grid-template-rows:44px 24% 17% 35%;align-content:start;}
+  .chungcheong-game .cc-goal {height:44px;}
+  .chungcheong-game .cc-copy {max-width:92%;}
+  .chungcheong-game .cc-tutorial img,.chungcheong-game .cc-after small,.chungcheong-game .cc-after .cc-wide {display:none;}
+  .chungcheong-game .cc-tutorial {margin-top:1.5cqh;}
+  .chungcheong-game .cc-copy p {font-size:12px;line-height:1.4;}
+  .chungcheong-game .cc-after .cc-thought {margin-top:1.5cqh;}
+  .chungcheong-game .cc-context .cc-label,.chungcheong-game .cc-after .cc-label {display:none;}
+  .chungcheong-game .cc-context .cc-copy,.chungcheong-game .cc-after .cc-copy {max-width:100%;}
+  .chungcheong-game .cc-context,.chungcheong-game .cc-after {background:#102336c7;padding:1cqh 4cqw;}
+  .chungcheong-game .cc-water {opacity:.3;}
+  .chungcheong-game .cc-primary,.chungcheong-game .cc-context .cc-primary {margin-top:1.8cqh;font-size:13px;}
+  .chungcheong-game .cc-reveal .cc-label {display:none;}
+  .chungcheong-game .cc-reveal .cc-copy h2 {margin:0 0 1cqh;}
+  .chungcheong-game .cc-detail {padding:2cqh; width:95%;}
+  .chungcheong-game .cc-detail img {width:37%;max-height:83cqh;object-fit:contain;}
+  .chungcheong-game .cc-detail p {font-size:12px;line-height:1.4;}
+  .chungcheong-game .cc-options {flex-direction:row;align-items:center;gap:2cqw;font-size:12px;}
+  .chungcheong-game .cc-options h3 {display:none;}
+  .chungcheong-game .cc-options button {flex:auto;font-size:12px;}
+}
+@container cc (height < 201px) {
+  .chungcheong-game .cc-play {grid-template-rows: 44px max(44px,26%) 1fr; gap:2px; padding-bottom:3px;}
+  .chungcheong-game .cc-goal {grid-area:1/1;justify-content:flex-end;}
+  .chungcheong-game .cc-goal h3 {display:none;}
+  .chungcheong-game .cc-hint {grid-area:1/1;text-align:left;justify-content:flex-start;width:calc(100% - 89px);line-height:1.15;}
+  .chungcheong-game .cc-hint b {display:none;}
+  .chungcheong-game .cc-slot.cc-fixed span {display:none;}
+  .chungcheong-game .cc-carousel .cc-card img {width:min(45%,calc(100% - 120px));}
+  .chungcheong-game .cc-label,.chungcheong-game .cc-context h2,.chungcheong-game .cc-after h2 {display:none;}
+  .chungcheong-game .cc-reveal {padding:1cqh 3cqw;}
+  .chungcheong-game .cc-reveal .cc-copy {display:grid;grid-template-columns:1fr auto;column-gap:2cqw;align-items:center;max-width:100%;}
+  .chungcheong-game .cc-reveal .cc-primary {grid-area:1/2/3/3;margin:0;align-self:start;}
+  .chungcheong-game .cc-reveal p {grid-row:2;}
+  .chungcheong-game .cc-strip {width:min(92cqw,158cqh); bottom:2cqh;}
+  .chungcheong-game .cc-copy p {line-height:1.3;}
+  .chungcheong-game .cc-tutorial {line-height:1.25;}
+  .chungcheong-game .cc-after .cc-thought {margin-top:1cqh;}
+}
+
+@container cc (aspect-ratio < 1/1) {
+  .chungcheong-game .cc-paint {width:182%; left:60%;transform:translateX(-73%);}
+  .chungcheong-game .cc-ink {font-size:8.3cqw;}
+  .chungcheong-game .cc-shade {background:linear-gradient(0deg,#112535 calc(100% - 78cqw),transparent calc(100% - 51cqw));}
+  .chungcheong-game .cc-discovery {padding:0 6cqw 8cqh;}
+  .chungcheong-game .cc-context h2 {font-size:6.6cqw;}
+  .chungcheong-game .cc-reveal {padding-bottom:20cqh;}
+  .chungcheong-game .cc-goal h3 {font-size:4.3cqw;}
+  .chungcheong-game .cc-slot.cc-fixed span {font-size:12px;top:0;left:0;}
+  .chungcheong-game .cc-copy p {font-size:max(13px,3.55cqw);}
+  .chungcheong-game .cc-ink {letter-spacing:.03em;}
+}
+@container cc (height < 201px) and (width < 470px) {
+  .chungcheong-game .cc-carousel .cc-card {width:calc(96cqw - 88px - 4cqw);}
+  .chungcheong-game .cc-carousel .cc-card span {font-size:12px;}
+  .chungcheong-game .cc-reveal .cc-primary {font-size:12px;padding:0 2cqw;}
+  .chungcheong-game .cc-reveal p {letter-spacing:-.055em;}
+  .chungcheong-game .cc-reveal .cc-copy h2 {font-size:18px;}
+  .chungcheong-game .cc-after .cc-copy {display:grid;grid-template-columns:1fr auto;gap:1cqh 1cqw;align-items:center;}
+  .chungcheong-game .cc-after .cc-copy p:first-of-type {grid-column:1/-1;}
+  .chungcheong-game .cc-after .cc-primary {font-size:12px;padding:0 2cqw;gap:0;margin:0;}
+  .chungcheong-game .cc-detail h3 {font-size:14px;}
+  .chungcheong-game .cc-detail p {font-size:12px;margin:0;line-height:1.18;}
+  .chungcheong-game .cc-detail .cc-primary {margin-top:2px;}
+}
+
+@container cc (height < 360px) or (width < 800px) {
+  .chungcheong-game .cc-strip span {display:none;}
+  .chungcheong-game .cc-reveal {padding-top:3cqh;}
+}
+@container cc (height < 201px) {
+  .chungcheong-game .cc-strip {width:clamp(226px,160cqh,90cqw);bottom:1.2cqh;}
+  .chungcheong-game .cc-reveal .cc-copy {max-width:98%;}
+  .chungcheong-game .cc-reveal {padding-top:1cqh;}
+  .chungcheong-game .cc-after .cc-copy p.cc-thought {letter-spacing:-.06em;}
+}
+@container cc (height < 146px) {
+  .chungcheong-game .cc-play {grid-template-rows:1fr 44px 44px;gap:2px;padding-bottom:1px;}
+  .chungcheong-game .cc-goal {height:100%;min-height:0;}
+  .chungcheong-game .cc-pause {align-self:start;z-index:1;}
+  .chungcheong-game .cc-slots {width:calc(100% - 46px);}
+  .chungcheong-game .cc-hint {font-size:12px;line-height:1.1;letter-spacing:-.045em;}
+  .chungcheong-game .cc-card:focus-visible {outline-offset:-2px;outline:2px solid #728775;}
+  .chungcheong-game .cc-slot:focus-visible {outline-offset:-2px;}
+  .chungcheong-game .cc-reveal .cc-strip {left:3%;transform:none;}
+  .chungcheong-game .cc-reveal .cc-primary {min-width:92px;}
+  .chungcheong-game .cc-tutorial {line-height:1.12;}
+}
+
+.chungcheong-game .cc-tutorial img{border-radius:50%;object-fit:cover;object-position:center;border:1px solid #d5b57c}

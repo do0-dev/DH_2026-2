@@ -1,7 +1,7 @@
 import React from 'react';
 import { GameResult, Progress, Region } from '../types/game';
 import { ALL_PIECES_LINES, CLEAR_LINES, NAMES, ORDER, PIECES, PIECE_MEANING, VALUES, chapterLabel } from '../state/progress';
-import { asset } from '../assets';
+import { PieceArt } from './PieceArt';
 import { sound } from '../state/audio';
 import { Background, Button } from './Common';
 import DialogueBox from './DialogueBox';
@@ -11,16 +11,18 @@ type Phase = 'found' | 'resonate' | 'ready';
 
 const REWARD_ART: Record<Region, string> = {
   gangwon: 'gangwon-moon',
+  chungcheong: 'chungcheong-intro',
   gyeongsang: 'gyeongsang-intro',
   jeolla: 'jeolla-intro',
+  jeju: 'jeju-intro',
 };
 
 interface Props { p: Progress; r: Region; result: GameResult; isNew: boolean; onDone: () => void }
 
 export default function RewardModal({ p, r, result, isNew, onDone }: Props) {
-  const all = p.pieces.length === 3;
+  const all = p.pieces.length === ORDER.length;
   const [phase, setPhase] = React.useState<Phase>(isNew ? 'found' : 'ready');
-  const next = ORDER[ORDER.indexOf(r) + 1] || 'dragon-palace';
+  const next = ORDER.find(x => !p.records[x]) || 'dragon-palace';
   const afterClear = () => {
     if (all) { sound.effect('bloom'); setPhase('resonate'); } else setPhase('ready');
   };
@@ -33,12 +35,12 @@ export default function RewardModal({ p, r, result, isNew, onDone }: Props) {
         <div className="kicker">{chapterLabel(r)} · {NAMES[r]}</div>
         <div className="reward-art">
           <div className="halo" />
-          <img src={asset('lotus-pieces/' + r + '.png')} alt={PIECES[r]} />
+          <PieceArt region={r} />
         </div>
         <h2>{isNew ? PIECES[r] + ' 획득' : '이미 찾은 ' + PIECES[r]}</h2>
         <p className="reward-meaning">{PIECE_MEANING[r]}</p>
-        <div className="reward-count" aria-label={`연꽃 조각 ${p.pieces.length}개 중 3개`}>
-          <b>{p.pieces.length}</b> / 3
+        <div className="reward-count" aria-label={`연꽃 조각 ${ORDER.length}개 중 ${p.pieces.length}개`}>
+          <b>{p.pieces.length}</b> / {ORDER.length}
         </div>
         {(result.stars || result.score !== undefined) && (
           <p className="reward-record">

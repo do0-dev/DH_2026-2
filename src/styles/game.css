@@ -213,3 +213,8 @@ button.dialogue{color:#f7e9d0!important;z-index:12!important}.dialogue .speech p
 
 .map-card h3{font-size:1.35cqw;line-height:1.28;word-break:keep-all;overflow-wrap:anywhere}
 .map-card h3 small{display:block;font:600 .8cqw/1.4 "Noto Sans KR",sans-serif;color:#98744d;margin-bottom:.2cqw}
+
+/* Typeset the restored book label with real Korean glyphs, following the cover plane.
+   Shared by the prologue sleep and ending return-to-reality images. */
+.sleep-book-title{position:absolute;left:64.5%;top:64.25%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.055cqw;z-index:1;transform:translate(-50%,-50%) rotate(22deg) skewX(8deg) scaleX(.86);transform-origin:center;pointer-events:none;user-select:none;font-family:'Nanum Myeongjo','Gowun Batang',serif;font-size:1.27cqw;font-weight:800;line-height:1.03;color:#4a3021;mix-blend-mode:multiply;opacity:.94}
+.sleep-book-title span{display:block;line-height:1.03}

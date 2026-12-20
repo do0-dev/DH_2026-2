@@ -16,20 +16,20 @@ export const TUNING = {
   /** 낱말이 떨어지는 동안 초당 줄어드는 양 */
   gaugeDrain: 1.4,
   /** 절마다 낙하 시간(초): 문장판 아래에서 구덕 입구까지 */
-  fallSeconds: [4.3, 4.1, 3.95, 3.8, 3.65, 3.5, 3.15],
+  fallSeconds: [2.9, 2.75, 2.65, 2.5, 2.35, 2.2, 2.0],
   /** 절마다 등장 간격(초) */
-  spawnGap: [1.15, 1.1, 1.05, 1.0, 0.95, 0.92, 0.85],
+  spawnGap: [0.90, 0.85, 0.80, 0.77, 0.74, 0.71, 0.68],
   /** 놓치거나 잘못 받은 낱말이 다시 떨어지기까지(초) */
-  respawnDelay: 0.9,
+  respawnDelay: 0.48,
   /** respawnPick이 'priority'일 때만: 지금 받아야 할 낱말을 더 빨리 돌려보낸다 */
   respawnDelayExpected: 0.45,
   /** 다시 떨어질 낱말을 고르는 방식. 'priority'는 받아야 할 낱말이 늘 가장 먼저 떨어져
    *  '제일 아래 것만 받기'로도 깰 수 있어 순서를 읽는 의미가 사라지므로 'fifo'(먼저 놓친 것부터)를 쓴다. */
   respawnPick: 'fifo' as 'fifo' | 'random' | 'priority',
-  verseIntro: 0.8,
-  verseOutro: 1.25,
+  verseIntro: 0.55,
+  verseOutro: 0.78,
   /** 바구니 속도: 화면 너비 비율/초 */
-  basketSpeed: 0.62,
+  basketSpeed: 1.08,
   /** 판정 여유: 바구니 너비 대비 좌우 추가 허용 */
   catchSlack: 0.08,
   /** 별점: 잘못 받은 횟수 기준 */

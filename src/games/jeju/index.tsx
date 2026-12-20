@@ -12,8 +12,8 @@ import './game.css';
 export const stageInfo = {
   work: '시집살이노래 (제주 민요)',
   title: '바람에 실린 노래',
-  description: '제주 시집살이노래의 낱말이 바람에 흩어졌습니다. 위 문장판의 순서대로 떨어지는 낱말을 구덕에 받아 끊긴 노래를 끝까지 이어 주세요.',
-  controls: '← → 방향키(또는 A·D)로 구덕을 좌우로 움직입니다. 마우스나 터치로 끌어도 됩니다. 순서가 아닌 낱말은 피하세요.',
+  description: '제주 시집살이노래의 낱말이 바람에 흩어졌습니다. 위 문장판의 순서대로 떨어지는 낱말을 바구니에 받아 끊긴 노래를 끝까지 이어 주세요.',
+  controls: '← → 방향키(또는 A·D)로 바구니을 좌우로 움직입니다. 마우스나 터치로 끌어도 됩니다. 순서가 아닌 낱말은 피하세요.',
 };
 
 type Hud = { verse: number; expected: number; received: boolean[]; good: number };
@@ -328,7 +328,7 @@ export default function RegionalGame({ onComplete, onExit }: GameProps) {
             <h2>바람에 실린 노래</h2>
             <p className="jj-lead">
               “성님성님, 시집살이 어떱디가?”로 시작하는 제주 시집살이노래가 바람에 흩어졌어요.
-              위 문장판에 <b>밝게 표시된 낱말부터 차례로</b> 구덕에 받아, 끊긴 노래를 끝까지 이어 주세요.
+              위 문장판에 <b>밝게 표시된 낱말부터 차례로</b> 바구니에 받아, 끊긴 노래를 끝까지 이어 주세요.
             </p>
             <ul className="jj-rules">
               <li><span className="ok">순서대로 받기</span>노랫가락이 차올라요</li>
@@ -336,7 +336,7 @@ export default function RegionalGame({ onComplete, onExit }: GameProps) {
               <li><span className="re">놓친 낱말</span>잠시 뒤 다시 떨어져요</li>
             </ul>
             <div className="jj-controls">
-              <span><kbd>←</kbd><kbd>→</kbd> 또는 <kbd>A</kbd><kbd>D</kbd> 구덕 이동</span>
+              <span><kbd>←</kbd><kbd>→</kbd> 또는 <kbd>A</kbd><kbd>D</kbd> 바구니 이동</span>
               <span>마우스 · 터치로 끌기</span>
               <span><kbd>Esc</kbd> 잠시 멈춤</span>
             </div>
@@ -389,7 +389,6 @@ export default function RegionalGame({ onComplete, onExit }: GameProps) {
                   <p key={i}>{v.lines.map((t, j) => <span key={j} className="jj-chunk">{t}</span>)}</p>
                 ))}
               </div>
-              <p className="jj-reflect">끝까지 들어 준 설움은 “얼씨구절씨구” 노래가 되었다.</p>
               <div className="jj-result">
                 <span className="jj-stars" aria-label={`별 ${result.stars}개`}>{[1, 2, 3].map(s => <i key={s} className={s <= result.stars ? 'on' : ''}>★</i>)}</span>
                 <span>잘못 받은 낱말 <b>{result.wrong}</b></span>
